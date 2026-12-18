@@ -11,7 +11,7 @@ const NavBar = () => {
         <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 border-b border-white/6 bg-[#080b14]/80 
         backdrop-blur-xl">
             <Link to={"/"} className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-emrald-400 flex items-center justify-center shadow-lg shdow-indigo-500/30 text-2xl">📚</div>
+            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-emerald-400 flex items-center justify-center shadow-lg shdow-indigo-500/30 text-2xl">📚</div>
             <span className="font-bold text-lg tracking-light" style={{fontFamily:"'Syne', sans-serif"}}>Career<span className="text-gradient">AI</span></span>
             </Link>
 

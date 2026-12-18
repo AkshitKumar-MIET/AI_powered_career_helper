@@ -3,14 +3,30 @@ import Home from "./pages/Home"
 import NavBar from "./components/NavBar"
 import Footer from "./components/Footer"
 import Login from "./pages/Login"
+import Account from "./pages/Account"
+import { useAppData } from "./context/AppContext"
+import Loading from "./components/Loading"
+import PublicRoutes from "./components/PublicRoutes"
+import ProtectedRoutes from "./components/ProtectedRoutes"
 
 const App = () => {
+  const {loading} = useAppData()
+
+  if(loading){
+    return <Loading />
+  }
+  
   return (
     <BrowserRouter>
     <NavBar />
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
+      <Route element={<PublicRoutes />}>
+        <Route path="/login" element={<Login />} />
+      </Route>
+      <Route element={<ProtectedRoutes />}>
+        <Route path="/account" element={<Account />} />
+      </Route>
     </Routes>
     <Footer />
     </BrowserRouter>
