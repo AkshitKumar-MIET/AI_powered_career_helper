@@ -3,6 +3,7 @@ import { oauth2client } from "../config/googleconfig.js";
 import TryCatch from "../middlewares/TryCatch.js";
 import User from "../model/user.js";
 import jwt from "jsonwebtoken"
+import { AuthenticatedRequest } from "../middlewares/isAuth.js";
 
 export const loginUser = TryCatch(async(req, res) => {
     const {code} = req.body
@@ -40,4 +41,9 @@ export const loginUser = TryCatch(async(req, res) => {
         user,
         token
     })
+})
+
+export const myProfile = TryCatch(async (req: AuthenticatedRequest, res) => {
+    const user = req.user
+    
 })
