@@ -8,6 +8,8 @@ import { useAppData } from "./context/AppContext"
 import Loading from "./components/Loading"
 import PublicRoutes from "./components/PublicRoutes"
 import ProtectedRoutes from "./components/ProtectedRoutes"
+import Analyse from "./pages/Analyse"
+import JobMatcher from "./pages/JobMtcher"
 
 const App = () => {
   const {loading} = useAppData()
@@ -26,6 +28,8 @@ const App = () => {
       </Route>
       <Route element={<ProtectedRoutes />}>
         <Route path="/account" element={<Account />} />
+        <Route path="/analyse" element={<Analyse />} />
+        <Route path="/jobmatcher" element={<JobMatcher />} />
       </Route>
     </Routes>
     <Footer />
