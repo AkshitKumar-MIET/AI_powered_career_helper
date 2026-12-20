@@ -3,7 +3,7 @@ import type { Job } from "../types"
 import { matchBg, matchColor, toBase64 } from "../utils";
 import axios from "axios";
 import { server } from "../main";
-import { AlertCircle, Briefcase, ChevronRight, Loader2, Plus, Upload, X } from "lucide-react";
+import { AlertCircle, Briefcase, ChevronRight, FileText, Loader2, Plus, Upload, X } from "lucide-react";
 
 interface Result {
     jobs: Job[];
@@ -139,11 +139,11 @@ const JobMatcher = () => {
                     >
                         <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 
                         flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <Upload size={32} className="text-indigo-400" />
+                            {file ? <FileText size={22} className="text-emerald-400" /> : <Upload size={32} className="text-indigo-400" />}
                         </div>
                         <div className="text-center">
                             <p className="font-semibold text-white/80">
-                            {result ? "Analyse another resume": "Drop your resume here"}</p>
+                            {file ? file.name : "Drop your resume here"}</p>
                             <p className="text-white/35 text-sm mt-0.5">or click to browse * PDF only max * size 5Mb</p>
                         </div>
                         <input type="file" ref={fileRef} accept=".pdf" className="hidden" onChange={(e) =>{
